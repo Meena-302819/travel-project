@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripora — Travel Agency Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Unique Floating Navbar -->
+  <div class="navbar-wrap">
+    <nav class="navbar" id="navbar">
+      <a href="#home" class="brand">
+        <img src="/assets/tripora_agencies_logo.JPEG.jpeg" alt="Tripora Logo" />
+        <div class="brand-text">
+          <strong>TRIPORA</strong>
+          <span>Travel Agencies</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#hotels">Hotels</a></li>
+        <li><a href="#planner">Trip Planner</a></li>
+        <li><a href="#budget">Budget</a></li>
+        <li><a href="#booking">Booking</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#booking" class="btn-unique" style="padding:9px 18px;font-size:.86rem;">Book Now</a>
+    </nav>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero" id="home">
+    <div class="container hero-content">
+      <span class="pill">Explore The World</span>
+      <h1>Find your dream <span>Trip</span> with Tripora</h1>
+      <p>Destinations explore pannunga, tour packages compare pannunga, hotel details paarunga, AI Trip Planner chatbot kooda easy-ah trip plan pannunga.</p>
+      <div class="hero-actions">
+        <a href="#destinations" class="btn-unique">Explore Destinations →</a>
+        <a href="#planner" class="btn-outline-glow">Ask Trip Planner AI</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Destinations -->
+    <section id="destinations">
+      <div class="section-head">
+        <h2>Popular Destinations</h2>
+      </div>
+      <div class="grid-5" id="destinations-grid"></div>
+    </section>
+
+    <!-- Tour Packages -->
+    <section id="packages">
+      <div class="section-head">
+        <h2>Tour Packages</h2>
+      </div>
+      <div class="grid-3" id="packages-grid"></div>
+    </section>
+
+    <!-- Package Comparison -->
+    <section id="compare">
+      <div class="section-head">
+        <h2>Package Comparison</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Category</th>
+              <th>Duration</th>
+              <th>Price (₹)</th>
+              <th>Hotel</th>
+              <th>Meals</th>
+              <th>Transfers</th>
+              <th>Guide</th>
+            </tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Hotels -->
+    <section id="hotels">
+      <div class="section-head">
+        <h2>Hotel Explore</h2>
+      </div>
+      <div class="grid-3" id="hotels-grid"></div>
+    </section>
+
+    <!-- Trip Planner + Tavily Chatbot -->
+    <section id="planner">
+      <div class="section-head">
+        <h2>Trip Planner & AI Chatbot</h2>
+      </div>
+      <div class="grid-2">
+        <form class="panel" id="trip-planner-form">
+          <h3 style="margin-bottom:14px;">Create Basic Itinerary</h3>
+          <div class="form-grid">
+            <div><label>Destination</label><input id="tp-dest" value="Maldives" required /></div>
+            <div><label>Start Date</label><input id="tp-date" type="date" value="2027-05-14" required /></div>
+            <div><label>Days</label><input id="tp-days" type="number" min="1" max="21" value="5" required /></div>
+            <div><label>Travelers</label><input id="tp-travelers" type="number" min="1" max="20" value="2" required /></div>
+          </div>
+          <div style="margin-top:14px;">
+            <label>Travel Style</label>
+            <select id="tp-style">
+              <option>Balanced</option>
+              <option>Relaxation</option>
+              <option>Adventure</option>
+              <option>Family</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-unique" style="margin-top:16px;">Generate Trip Plan</button>
+          <div id="tp-result" style="margin-top:16px;font-size:.92rem;"></div>
+        </form>
+
+        <div class="panel">
+          <h3 style="margin-bottom:12px;">Tripora Chatbot (Tavily Powered)</h3>
+          <div class="chat-box" id="chat-box">
+            <div class="msg bot">Vanakkam! Destination, best time to visit, packages, or travel tips edhavadhu kelunga.</div>
+          </div>
+          <form class="chat-form" id="chat-form">
+            <input id="chat-input" placeholder="Ask about Maldives, Bali, or budget..." required />
+            <button type="submit" class="btn-unique" style="padding:10px 18px;">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Budget Calculator -->
+    <section id="budget">
+      <div class="section-head">
+        <h2>Budget Calculator (₹ INR)</h2>
+      </div>
+      <form class="panel" id="budget-form">
+        <div class="form-grid">
+          <div><label>Days</label><input id="b-days" type="number" value="4" min="1" /></div>
+          <div><label>Travelers</label><input id="b-travelers" type="number" value="2" min="1" /></div>
+          <div><label>Stay / Night (₹)</label><input id="b-stay" type="number" value="4000" min="0" /></div>
+          <div><label>Food / Day / Person (₹)</label><input id="b-food" type="number" value="800" min="0" /></div>
+          <div><label>Local Transport / Day (₹)</label><input id="b-transport" type="number" value="1200" min="0" /></div>
+          <div><label>Activities Total (₹)</label><input id="b-activities" type="number" value="3500" min="0" /></div>
+        </div>
+        <button type="submit" class="btn-unique" style="margin-top:16px;">Calculate Estimate</button>
+        <p id="budget-result" style="margin-top:14px;font-weight:700;font-size:1.15rem;color:var(--primary);"></p>
+      </form>
+    </section>
+
+    <!-- Booking & My Bookings -->
+    <section id="booking">
+      <div class="section-head">
+        <h2>Booking & My Bookings</h2>
+      </div>
+      <div class="grid-2">
+        <form class="panel" id="booking-form">
+          <h3 style="margin-bottom:14px;">Submit Booking Request</h3>
+          <div class="form-grid">
+            <div>
+              <label>Package / Hotel</label>
+              <select id="bk-item">
+                <option value="Andaman Island Escape|28500">Andaman Island Escape (₹28,500)</option>
+                <option value="Goa Coastal Retreat|16500">Goa Coastal Retreat (₹16,500)</option>
+                <option value="Himachal Alpine Trail|24900">Himachal Alpine Trail (₹24,900)</option>
+                <option value="Coral Cove Villas|18500">Coral Cove Villas (₹18,500)</option>
+              </select>
+            </div>
+            <div><label>Travel Dates</label><input id="bk-dates" value="May 14 – May 19, 2027" required /></div>
+            <div><label>Lead Traveler Name</label><input id="bk-name" placeholder="Priya Sharma" required /></div>
+            <div><label>Phone / Email</label><input id="bk-contact" placeholder="+91 98765 43210" required /></div>
+            <div><label>Travelers</label><input id="bk-travelers" type="number" value="2" min="1" required /></div>
+          </div>
+          <div style="margin-top:12px;">
+            <label>Special Requests</label>
+            <input id="bk-notes" placeholder="Sea-view room, vegetarian meals..." />
+          </div>
+          <button type="submit" class="btn-unique" style="margin-top:16px;">Confirm Booking Request</button>
+          <div id="booking-confirm" style="margin-top:14px;"></div>
+        </form>
+
+        <form class="panel" id="lookup-form">
+          <h3 style="margin-bottom:14px;">My Bookings (No Login Needed)</h3>
+          <div>
+            <label>Booking Reference</label>
+            <input id="lu-ref" placeholder="TRP-2026-XXXX" required />
+          </div>
+          <div style="margin-top:12px;">
+            <label>Phone / Email (Optional)</label>
+            <input id="lu-contact" placeholder="+91 98765 43210" />
+          </div>
+          <button type="submit" class="btn-unique" style="margin-top:16px;">Find Booking</button>
+          <div id="lookup-result" style="margin-top:14px;"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact Us (Rotating Icons on Hover) -->
+    <section id="contact">
+      <div class="section-head">
+        <h2>Contact Us</h2>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Talk to a Travel Specialist</h3>
+          <p style="color:var(--muted);margin-top:6px;">Icons mela hover panni paarunga — smooth rotation effect irukku!</p>
+          <ul class="contact-list">
+            <li class="contact-item">
+              <span class="icon-rotate"><span class="material-symbols-outlined">call</span></span>
+              <div><strong>+91 98765 43210</strong><br><small style="color:var(--muted);">24/7 Trip Support Desk</small></div>
+            </li>
+            <li class="contact-item">
+              <span class="icon-rotate"><span class="material-symbols-outlined">mail</span></span>
+              <div><strong>hello@triporaagencies.com</strong><br><small style="color:var(--muted);">Replies within 2 hours</small></div>
+            </li>
+            <li class="contact-item">
+              <span class="icon-rotate"><span class="material-symbols-outlined">location_on</span></span>
+              <div><strong>Tiruchirappalli, Tamil Nadu, India</strong><br><small style="color:var(--muted);">Mon–Sat, 9:00 AM – 7:00 PM</small></div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="panel" id="contact-form">
+          <h3 style="margin-bottom:14px;">Send Enquiry</h3>
+          <div class="form-grid">
+            <div><label>Your Name</label><input id="c-name" required /></div>
+            <div><label>Email</label><input id="c-email" type="email" required /></div>
+          </div>
+          <div style="margin-top:12px;">
+            <label>Message</label>
+            <textarea id="c-msg" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn-unique" style="margin-top:14px;">Send Message</button>
+          <p id="contact-status" style="margin-top:10px;color:var(--primary);font-weight:600;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="/assets/tripora_agencies_logo.JPEG.jpeg" alt="Tripora Logo" />
+        <div class="brand-text">
+          <strong>TRIPORA</strong>
+          <span>Explore the world with Tripora</span>
+        </div>
+      </div>
+      <p>© 2026 Tripora Travel Agencies. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
